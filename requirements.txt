@@ -1,0 +1,8 @@
+# The ranker itself (rank.py + ranker/) uses ONLY the Python standard library.
+# Nothing below is required to reproduce submission.csv:
+#
+#   python rank.py --candidates ./candidates.jsonl --out ./submission.csv
+#
+# The single dependency below is needed only to run the optional hosted
+# sandbox UI (sandbox/app.py):
+streamlit>=1.30

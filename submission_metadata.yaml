@@ -1,0 +1,83 @@
+# Redrob Hackathon — Submission Metadata
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "ArchedEquation"
+
+primary_contact:
+  name: "Praneeth"
+  email: "praneeth@example.com"      # TODO: replace with your real email before submitting
+  phone: "+91-XXXXXXXXXX"            # TODO: replace with your real phone number
+
+team_members:
+  - name: "Praneeth"
+    email: "praneeth@example.com"    # TODO: replace
+    role: "Team Lead / ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/ArchedEquation/redrob-ranker"   # TODO: confirm final repo URL
+
+sandbox_link: "https://huggingface.co/spaces/ArchedEquation/redrob-ranker"  # TODO: confirm after deploying
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Linux box"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 24.04 LTS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for data exploration, architecture discussion, code drafting and
+  review, and honeypot-signature calibration against the public candidate pool.
+  All design decisions were validated against the JD and the candidate data;
+  the ranker itself makes no LLM or network calls — it is a deterministic,
+  pure-stdlib Python pipeline.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Deterministic, fully explainable rule-based ranker (pure Python stdlib, no
+  dependencies, single streaming pass, ~50-65s for 100K candidates on CPU).
+  Core score combines five components — career-description evidence (weighted
+  regex concept ontology over what candidates actually DID: ranking, retrieval,
+  vector infra, eval rigour), title tier, trust-weighted skills (endorsements x
+  duration x assessment corroboration, which neutralizes keyword stuffers),
+  years-of-experience band fit, and OSS signal. This core is multiplied by
+  anti-profile penalties from the JD's explicit do-not-want list (consulting-
+  only, research-only, CV/speech-only, recent-LLM-only, job hoppers, non-coding
+  architects), location/notice logistics, a floored behavioral multiplier, and
+  an integrity multiplier from a calibrated fabrication detector (impossible
+  date math, expert skills with zero usage, jobs predating the employer's
+  founding year, overlapping employment) that knocks honeypots out of the
+  top 100. Every score keeps a fact bank, so each reasoning string cites
+  specific companies, quoted description phrases, and honest concerns,
+  with rank-consistent tone.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
